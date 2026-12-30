@@ -52,6 +52,13 @@ body {
 	margin: auto;
 }
 
+#load-pct {
+font: 600 20px/1.4 system-ui, sans-serif;
+color: #e8ecf5;
+letter-spacing: .5px;
+margin-top: 10px;
+text-align: center;
+}
 #status-progress, #status-notice {
 	display: none;
 }
@@ -92,12 +99,13 @@ body {
 		<div id="status">
 			<img id="status-splash" src="index.png" alt="">
 			<progress id="status-progress"></progress>
+			<div id="load-pct">Loading 0% &middot; جاري التحميل</div>
 			<div id="status-notice"></div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17464096,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15170528,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -194,6 +202,16 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<script>
+(function(){
+  var bar=document.getElementById('status-progress'),lbl=document.getElementById('load-pct');
+  if(!bar||!lbl)return;
+  setInterval(function(){
+    var pct=bar.max?Math.round(bar.value/bar.max*100):0;
+    lbl.textContent='Loading '+pct+'% · جاري التحميل';
+  },250);
+})();
+</script>
+</body>
 </html>
 
